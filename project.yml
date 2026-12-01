@@ -1,0 +1,32 @@
+# Used by the cloud build to turn the app folder into a normal Xcode project.
+name: FieldScan
+options:
+  bundleIdPrefix: com.fieldscan
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  FieldScan:
+    type: application
+    platform: iOS
+    sources:
+      - path: FieldScan.swiftpm
+        excludes:
+          - "Package.swift"
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: FieldScan
+        CFBundleShortVersionString: "1.0"
+        CFBundleVersion: "1"
+        UILaunchScreen: {}
+        UIRequiresFullScreen: true
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSBluetoothAlwaysUsageDescription: "FieldScan listens for nearby Bluetooth Low Energy broadcasts to show and classify devices around you."
+        NSLocationWhenInUseUsageDescription: "FieldScan tags flagged devices with where you were when they were seen, so you can view them on a map and export them."
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.fieldscan.app
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGNING_ALLOWED: NO
